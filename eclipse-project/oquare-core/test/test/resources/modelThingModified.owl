@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE Ontology [
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY xml "http://www.w3.org/XML/1998/namespace" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+]>
+
+
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/ontologies/2011/8/Ontology1315494375792.owl"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     ontologyIRI="http://www.semanticweb.org/ontologies/2011/8/Ontology1315494375792.owl">
+    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Import>http://purl.org/biotop/biotoplite.owl</Import>
+    <Declaration>
+        <Class IRI="#AnimalEucaryoticCell"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CarboHydrateMolecule"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CarbonOxideMolecule"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Chloroplast"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Energy"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#EucaryoticCell"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#OxygenMolecule"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PhotosynthesisProcess"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PlantEucaryoticCell"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Plastid"/>
+    </Declaration>
+    <EquivalentClasses>
+        <Class IRI="#PhotosynthesisProcess"/>
+        <ObjectIntersectionOf>
+            <Class IRI="http://purl.org/biotop/biotoplite.owl#Process"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasLocus"/>
+                <Class IRI="#Chloroplast"/>
+            </ObjectSomeValuesFrom>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasOutcome"/>
+                <Class IRI="#CarboHydrateMolecule"/>
+            </ObjectSomeValuesFrom>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasOutcome"/>
+                <Class IRI="#OxygenMolecule"/>
+            </ObjectSomeValuesFrom>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasParticipant"/>
+                <Class IRI="#CarbonOxideMolecule"/>
+            </ObjectSomeValuesFrom>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasParticipant"/>
+                <Class IRI="#Energy"/>
+            </ObjectSomeValuesFrom>
+            <ObjectAllValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasLocus"/>
+                <ObjectUnionOf>
+                    <Class IRI="#Chloroplast"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasProperPhysicalPart"/>
+                        <Class IRI="#Chloroplast"/>
+                    </ObjectSomeValuesFrom>
+                </ObjectUnionOf>
+            </ObjectAllValuesFrom>
+        </ObjectIntersectionOf>
+    </EquivalentClasses>
+    <SubClassOf>
+        <Class IRI="#AnimalEucaryoticCell"/>
+        <Class IRI="#EucaryoticCell"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AnimalEucaryoticCell"/>
+        <ObjectComplementOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasProperPhysicalPart"/>
+                <Class IRI="#Plastid"/>
+            </ObjectSomeValuesFrom>
+        </ObjectComplementOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CarboHydrateMolecule"/>
+        <Class IRI="http://purl.org/biotop/biotoplite.owl#MonoMolecularEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CarbonOxideMolecule"/>
+        <Class IRI="http://purl.org/biotop/biotoplite.owl#MonoMolecularEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Chloroplast"/>
+        <Class IRI="#Plastid"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Energy"/>
+        <Class IRI="http://purl.org/biotop/biotoplite.owl#ImmaterialObject"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#EucaryoticCell"/>
+        <Class IRI="http://purl.org/biotop/biotoplite.owl#Cell"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#OxygenMolecule"/>
+        <Class IRI="http://purl.org/biotop/biotoplite.owl#MonoMolecularEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PlantEucaryoticCell"/>
+        <Class IRI="#EucaryoticCell"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Plastid"/>
+        <Class IRI="http://purl.org/biotop/biotoplite.owl#CellularComponent"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Plastid"/>
+        <ObjectIntersectionOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#properPhysicalPartOf"/>
+                <Class IRI="#PlantEucaryoticCell"/>
+            </ObjectSomeValuesFrom>
+            <ObjectAllValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#properPhysicalPartOf"/>
+                <ObjectUnionOf>
+                    <Class IRI="#PlantEucaryoticCell"/>
+                    <ObjectSomeValuesFrom>
+                        <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#properPhysicalPartOf"/>
+                        <Class IRI="#PlantEucaryoticCell"/>
+                    </ObjectSomeValuesFrom>
+                </ObjectUnionOf>
+            </ObjectAllValuesFrom>
+        </ObjectIntersectionOf>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Plastid"/>
+        <ObjectComplementOf>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#hasProperPhysicalPart"/>
+                <Class IRI="http://purl.org/biotop/biotoplite.owl#Cell"/>
+            </ObjectSomeValuesFrom>
+        </ObjectComplementOf>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#AnimalEucaryoticCell"/>
+        <Class IRI="#PlantEucaryoticCell"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#CarboHydrateMolecule"/>
+        <Class IRI="#CarbonOxideMolecule"/>
+        <Class IRI="#OxygenMolecule"/>
+    </DisjointClasses>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#abstractlyRelatedTo"/>
+        <ObjectMinCardinality cardinality="1">
+            <ObjectProperty IRI="http://purl.org/biotop/biotoplite.owl#abstractlyRelatedTo"/>
+        </ObjectMinCardinality>
+    </ObjectPropertyDomain>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 3.4.2) http://owlapi.sourceforge.net -->
+
