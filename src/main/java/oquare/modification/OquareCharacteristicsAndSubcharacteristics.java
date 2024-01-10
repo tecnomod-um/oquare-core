@@ -75,9 +75,7 @@ public class OquareCharacteristicsAndSubcharacteristics extends oquare.OquareSub
 		if (this.state == OquareSubcharacteristicsStates.CONFIGURED)
 			throw new IllegalStateException("No se puede llamar a setOntology. El estado del objeto es CONFIGURED.");
 
-		if (processing == TypeOfProcessing.JENA) {
-			basicMetrics = new OquareBasicMetrics_Jena("file:" + ontology.getAbsolutePath());
-		} else if (processing == TypeOfProcessing.OWLAPI) {
+		if (processing == TypeOfProcessing.OWLAPI) {
 			basicMetrics = new OquareBasicMetrics_OwlApi(ontology.getAbsolutePath(), reasonerType, inferenceType);
 		}
 
