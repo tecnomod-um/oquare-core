@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import org.apache.commons.io.FileUtils;
 import org.junit.Test;
 
+import oquare.OquareBasicMetrics_OwlApi;
 import um.library.resources.ResourceInJarAsFile;
 import um.owlapiextension.reasoning.MyReasonerFactory.ReasonerType;
 

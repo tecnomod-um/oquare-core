@@ -1,12 +1,10 @@
-package oquare.modification;
+package oquare;
 
 import java.io.File;
-import java.util.Enumeration;
 import java.util.List;
 
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
 
-import oquare.OquareSubcharacteristicsStates;
 import um.gwt.shared.oquare.astrid.Scale;
 import um.gwt.shared.oquare.astrid.Interval;
 import um.gwt.shared.oquare.astrid.EndpointStates;
@@ -88,7 +86,7 @@ public class OquareCharacteristicsAndSubcharacteristics extends oquare.OquareSub
 		OquareMetrics metrics = new OquareMetrics(basicMetrics);
 
 		// Calculate oquare metric
-		this.metrics = new oquare.modification.CopyOfOquareMetrics(metrics);
+		this.metrics = new oquare.CopyOfOquareMetrics(metrics);
 	}
 
 	private void scaleOquareMetrics(OquareScaleConfiguration scaConfig) {
@@ -126,17 +124,17 @@ public class OquareCharacteristicsAndSubcharacteristics extends oquare.OquareSub
 		this.scaledFormalDegree = scaConfig.getScale("FormalDegree").getScaledValue(1);
 
 		// NUEVAS
-		if (metrics instanceof oquare.modification.CopyOfOquareMetrics) {
+		if (metrics instanceof oquare.CopyOfOquareMetrics) {
 			this.scaledCBOnto2 = scaConfig.getScale("CBOnto2")
-					.getScaledValue(1 / ((oquare.modification.CopyOfOquareMetrics) metrics).getCBOnto2());
+					.getScaledValue(1 / ((oquare.CopyOfOquareMetrics) metrics).getCBOnto2());
 			this.scaledPROnto = scaConfig.getScale("PROnto")
-					.getScaledValue(((oquare.modification.CopyOfOquareMetrics) metrics).getPROnto());
+					.getScaledValue(((oquare.CopyOfOquareMetrics) metrics).getPROnto());
 			this.scaledTMOnto2 = scaConfig.getScale("TMOnto2")
-					.getScaledValue(1 / ((oquare.modification.CopyOfOquareMetrics) metrics).getTMOnto2());
+					.getScaledValue(1 / ((oquare.CopyOfOquareMetrics) metrics).getTMOnto2());
 			this.scaledPOnto = scaConfig.getScale("POnto")
-					.getScaledValue(1 / ((oquare.modification.CopyOfOquareMetrics) metrics).getPOnto());
+					.getScaledValue(1 / ((oquare.CopyOfOquareMetrics) metrics).getPOnto());
 			this.scaledWMCOnto2 = scaConfig.getScale("WMCOnto2")
-					.getScaledValue(1 / ((oquare.modification.CopyOfOquareMetrics) metrics).getWMCOnto2());
+					.getScaledValue(1 / ((oquare.CopyOfOquareMetrics) metrics).getWMCOnto2());
 			// TODO arreglar lo de las escalas
 		}
 

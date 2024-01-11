@@ -26,10 +26,10 @@ public class OquareSubcharacteristics {
 	protected Scale scale07; // Se usa con Consistency
 	protected Scale scale08; // Se usa con TMOnto
 
-	protected CopyOfOquareMetrics metrics;
+	protected oquare.CopyOfOquareMetrics metrics;
 
 	/*
-	 * Métricas escaladas
+	 * Mï¿½tricas escaladas
 	 */
 
 	protected double scaledANOnto;
@@ -1140,56 +1140,56 @@ public class OquareSubcharacteristics {
 	private void registerScaledValuesInTheLog(IllegalArgumentException ex) {
 		ex.printStackTrace();
 
-		// Metricas básicas
+		// Metricas basicas
 
-		Logger.getAnonymousLogger().severe("getANOnto" + metrics.getANOnto());
-		Logger.getAnonymousLogger().severe("getAROnto" + metrics.getAROnto());
-		Logger.getAnonymousLogger().severe("getCBOOnto" + metrics.getCBOOnto());
-		Logger.getAnonymousLogger().severe("getCROnto" + metrics.getCROnto());
-		Logger.getAnonymousLogger().severe("getDITOnto" + metrics.getDITOnto());
-		Logger.getAnonymousLogger().severe("getINROnto" + metrics.getINROnto());
-		Logger.getAnonymousLogger().severe("getLCOMOnto" + metrics.getLCOMOnto());
-		Logger.getAnonymousLogger().severe("getNACOnto" + metrics.getNACOnto());
-		Logger.getAnonymousLogger().severe("getNOCOnto" + metrics.getNOCOnto());
-		Logger.getAnonymousLogger().severe("getNOMOnto" + metrics.getNOMOnto());
-		Logger.getAnonymousLogger().severe("getRFCOnto" + metrics.getRFCOnto());
-		Logger.getAnonymousLogger().severe("getRROnto" + metrics.getRROnto());
-		Logger.getAnonymousLogger().severe("getTMOnto" + metrics.getTMOnto());
-		Logger.getAnonymousLogger().severe("getWMCOnto" + metrics.getWMCOnto());
-		Logger.getAnonymousLogger().severe("getNumeroClases" + metrics.getNumeroClases());
-		Logger.getAnonymousLogger().severe("getNumeroClasesHoja" + metrics.getNumeroClasesHoja());
-		Logger.getAnonymousLogger().severe("getNumeroPropiedades" + metrics.getNumeroPropiedades());
-		Logger.getAnonymousLogger()
+		Logger.getLogger(this.getClass().getName()).severe("getANOnto" + metrics.getANOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getAROnto" + metrics.getAROnto());
+		Logger.getLogger(this.getClass().getName()).severe("getCBOOnto" + metrics.getCBOOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getCROnto" + metrics.getCROnto());
+		Logger.getLogger(this.getClass().getName()).severe("getDITOnto" + metrics.getDITOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getINROnto" + metrics.getINROnto());
+		Logger.getLogger(this.getClass().getName()).severe("getLCOMOnto" + metrics.getLCOMOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getNACOnto" + metrics.getNACOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getNOCOnto" + metrics.getNOCOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getNOMOnto" + metrics.getNOMOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getRFCOnto" + metrics.getRFCOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getRROnto" + metrics.getRROnto());
+		Logger.getLogger(this.getClass().getName()).severe("getTMOnto" + metrics.getTMOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getWMCOnto" + metrics.getWMCOnto());
+		Logger.getLogger(this.getClass().getName()).severe("getNumeroClases" + metrics.getNumeroClases());
+		Logger.getLogger(this.getClass().getName()).severe("getNumeroClasesHoja" + metrics.getNumeroClasesHoja());
+		Logger.getLogger(this.getClass().getName()).severe("getNumeroPropiedades" + metrics.getNumeroPropiedades());
+		Logger.getLogger(this.getClass().getName())
 				.severe("getSumaPadresDirectosClasesHoja" + metrics.getSumaPadresDirectosClasesHoja());
-		Logger.getAnonymousLogger().severe("getSumaPadresDirectosClases" + metrics.getSumaPadresDirectosClases());
-		Logger.getAnonymousLogger().severe("getSumaCaminosHojaHastaThing" + metrics.getSumaCaminosHojaHastaThing());
-		Logger.getAnonymousLogger().severe("getNumeroCaminosTotales" + metrics.getNumeroCaminosTotales());
-		Logger.getAnonymousLogger()
+		Logger.getLogger(this.getClass().getName()).severe("getSumaPadresDirectosClases" + metrics.getSumaPadresDirectosClases());
+		Logger.getLogger(this.getClass().getName()).severe("getSumaCaminosHojaHastaThing" + metrics.getSumaCaminosHojaHastaThing());
+		Logger.getLogger(this.getClass().getName()).severe("getNumeroCaminosTotales" + metrics.getNumeroCaminosTotales());
+		Logger.getLogger(this.getClass().getName())
 				.severe("getNumeroClasesMasDeUnPadreDirecto" + metrics.getNumeroClasesMasDeUnPadreDirecto());
-		Logger.getAnonymousLogger().severe("getNumeroTotalDeInstancias" + metrics.getNumeroTotalDeInstancias());
-		Logger.getAnonymousLogger().severe("getSumaRelacionesClase" + metrics.getSumaRelacionesClase());
-		Logger.getAnonymousLogger().severe("getSumaRelacionesThing" + metrics.getSumaRelacionesThing());
-		Logger.getAnonymousLogger().severe("getSumaAnotaciones" + metrics.getSumaAnotaciones());
-		Logger.getAnonymousLogger().severe("getSumaAtributos" + metrics.getSumaAtributos());
-		Logger.getAnonymousLogger().severe("getProfundidadMaxima" + metrics.getProfundidadMaxima());
+		Logger.getLogger(this.getClass().getName()).severe("getNumeroTotalDeInstancias" + metrics.getNumeroTotalDeInstancias());
+		Logger.getLogger(this.getClass().getName()).severe("getSumaRelacionesClase" + metrics.getSumaRelacionesClase());
+		Logger.getLogger(this.getClass().getName()).severe("getSumaRelacionesThing" + metrics.getSumaRelacionesThing());
+		Logger.getLogger(this.getClass().getName()).severe("getSumaAnotaciones" + metrics.getSumaAnotaciones());
+		Logger.getLogger(this.getClass().getName()).severe("getSumaAtributos" + metrics.getSumaAtributos());
+		Logger.getLogger(this.getClass().getName()).severe("getProfundidadMaxima" + metrics.getProfundidadMaxima());
 
-		// Métricas OQuaRE
-		Logger.getAnonymousLogger().severe("scaledANOnto: " + scaledANOnto);
-		Logger.getAnonymousLogger().severe("scaledAROnto: " + scaledAROnto);
-		Logger.getAnonymousLogger().severe("scaledCBOOnto: " + scaledCBOOnto);
-		Logger.getAnonymousLogger().severe("scaledCROnto: " + scaledCROnto);
-		Logger.getAnonymousLogger().severe("scaledDITOnto: " + scaledDITOnto);
-		Logger.getAnonymousLogger().severe("scaledINROnto: " + scaledINROnto);
-		Logger.getAnonymousLogger().severe("scaledLCOMOnto: " + scaledLCOMOnto);
-		Logger.getAnonymousLogger().severe("scaledNACOnto: " + scaledNACOnto);
-		Logger.getAnonymousLogger().severe("scaledNOCOnto: " + scaledNOCOnto);
-		Logger.getAnonymousLogger().severe("scaledNOMOnto: " + scaledNOMOnto);
-		Logger.getAnonymousLogger().severe("scaledRFCOnto: " + scaledRFCOnto);
-		Logger.getAnonymousLogger().severe("scaledRROnto: " + scaledRROnto);
-		Logger.getAnonymousLogger().severe("scaledTMOnto: " + scaledTMOnto);
-		Logger.getAnonymousLogger().severe("scaledWMCOnto: " + scaledWMCOnto);
-		Logger.getAnonymousLogger().severe("scaledConsistency: " + scaledConsistency);
-		Logger.getAnonymousLogger().severe("scaledFormalDegree: " + scaledFormalDegree);
+		// Metricas OQuaRE
+		Logger.getLogger(this.getClass().getName()).severe("scaledANOnto: " + scaledANOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledAROnto: " + scaledAROnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledCBOOnto: " + scaledCBOOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledCROnto: " + scaledCROnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledDITOnto: " + scaledDITOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledINROnto: " + scaledINROnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledLCOMOnto: " + scaledLCOMOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledNACOnto: " + scaledNACOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledNOCOnto: " + scaledNOCOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledNOMOnto: " + scaledNOMOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledRFCOnto: " + scaledRFCOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledRROnto: " + scaledRROnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledTMOnto: " + scaledTMOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledWMCOnto: " + scaledWMCOnto);
+		Logger.getLogger(this.getClass().getName()).severe("scaledConsistency: " + scaledConsistency);
+		Logger.getLogger(this.getClass().getName()).severe("scaledFormalDegree: " + scaledFormalDegree);
 	}
 
 }

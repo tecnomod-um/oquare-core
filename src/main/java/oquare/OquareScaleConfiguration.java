@@ -1,4 +1,4 @@
-package oquare.modification;
+package oquare;
 
 import java.util.HashMap;
 import java.util.Map;

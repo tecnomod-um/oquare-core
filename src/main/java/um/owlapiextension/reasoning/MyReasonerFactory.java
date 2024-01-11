@@ -6,7 +6,7 @@ import org.semanticweb.owlapi.reasoner.InferenceType;
 public class MyReasonerFactory {
 
 	public static enum ReasonerType {
-		HERMIT, ELK, SNOROCKET
+		HERMIT, ELK
 	}
 	
 	public static MyReasoner createDefaultReasoner (ReasonerType reasonerType, OWLOntology ontology, InferenceType... inferenceTypes ) throws ReasonerException {
@@ -18,8 +18,6 @@ public class MyReasonerFactory {
 		case ELK:
 			reasoner = new MyElkReasoner(ontology, inferenceTypes);
 			break;
-		case SNOROCKET:
-			reasoner = new MySnoroketReasoner(ontology, inferenceTypes);
 		default:
 			break;
 		}

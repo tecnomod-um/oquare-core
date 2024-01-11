@@ -8,6 +8,7 @@ import javax.xml.bind.JAXBException;
 
 import org.junit.Test;
 
+import oquare.OquareScaleConfiguration;
 import um.gwt.shared.oquare.astrid.Interval;
 import um.gwt.shared.oquare.astrid.Scale;
 

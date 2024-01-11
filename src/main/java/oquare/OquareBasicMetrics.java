@@ -1,4 +1,4 @@
-package oquare.modification;
+package oquare;
 
 
 public interface OquareBasicMetrics {

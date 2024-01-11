@@ -1,8 +1,31 @@
-package oquare.modification;
+package oquare;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.apache.commons.validator.routines.UrlValidator;
+import org.neo4j.graphdb.Node;
+import org.neo4j.graphdb.Path;
+import org.neo4j.graphdb.Transaction;
+import org.semanticweb.owlapi.apibinding.OWLManager;
+import org.semanticweb.owlapi.io.FileDocumentSource;
+import org.semanticweb.owlapi.io.IRIDocumentSource;
+import org.semanticweb.owlapi.io.OWLOntologyDocumentSource;
+import org.semanticweb.owlapi.model.IRI;
+import org.semanticweb.owlapi.model.MissingImportHandlingStrategy;
+import org.semanticweb.owlapi.model.OWLAnnotation;
+import org.semanticweb.owlapi.model.OWLClass;
+import org.semanticweb.owlapi.model.OWLDataProperty;
+import org.semanticweb.owlapi.model.OWLIndividual;
+import org.semanticweb.owlapi.model.OWLObjectProperty;
+import org.semanticweb.owlapi.model.OWLOntology;
+import org.semanticweb.owlapi.model.OWLOntologyCreationException;
+import org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration;
+import org.semanticweb.owlapi.model.OWLOntologyManager;
+import org.semanticweb.owlapi.model.OWLProperty;
+import org.semanticweb.owlapi.reasoner.InferenceType;
+import org.semanticweb.owlapi.util.MultiMap;
 
 import oquare.owlapi.metrics.basic.AggregatedOfAssertedDirectSuperClasses;
 import oquare.owlapi.metrics.basic.AggregatedOfInferredDirectSubClasses;
@@ -24,31 +47,12 @@ import oquare.owlapi.metrics.basic.LabelsAndCommentsInSignature;
 import oquare.owlapi.metrics.basic.PropertiesInSignature;
 import oquare.owlapi.metrics.basic.UsageOfPropertiesInSignature;
 import oquare.owlapi.metrics.performance.PerformanceMetrics;
+import um.owlapi2neo4jgraph.Neo4jGraphedOntology;
+import um.owlapi2neo4jgraph.relationships.expanders.OwlClassExpander_InferredSubclasses;
 import um.owlapiextension.reasoning.MyReasoner;
 import um.owlapiextension.reasoning.MyReasonerFactory;
 import um.owlapiextension.reasoning.MyReasonerFactory.ReasonerType;
 import um.owlapiextension.reasoning.ReasonerException;
-
-import org.apache.commons.validator.routines.UrlValidator;
-import org.neo4j.graphdb.Node;
-import org.neo4j.graphdb.Path;
-import org.neo4j.graphdb.Transaction;
-import org.semanticweb.owlapi.apibinding.OWLManager;
-import org.semanticweb.owlapi.model.IRI;
-import org.semanticweb.owlapi.model.OWLAnnotation;
-import org.semanticweb.owlapi.model.OWLClass;
-import org.semanticweb.owlapi.model.OWLDataProperty;
-import org.semanticweb.owlapi.model.OWLIndividual;
-import org.semanticweb.owlapi.model.OWLObjectProperty;
-import org.semanticweb.owlapi.model.OWLOntology;
-import org.semanticweb.owlapi.model.OWLOntologyCreationException;
-import org.semanticweb.owlapi.model.OWLOntologyManager;
-import org.semanticweb.owlapi.model.OWLProperty;
-import org.semanticweb.owlapi.reasoner.InferenceType;
-import org.semanticweb.owlapi.util.MultiMap;
-
-import um.owlapi2neo4jgraph.Neo4jGraphedOntology;
-import um.owlapi2neo4jgraph.relationships.expanders.OwlClassExpander_InferredSubclasses;
 
 public class OquareBasicMetrics_OwlApi implements OquareBasicMetrics {
 	
@@ -84,14 +88,21 @@ public class OquareBasicMetrics_OwlApi implements OquareBasicMetrics {
 		// Create the object with the performance
 		this.performance = new PerformanceMetrics();
 
-		// Load the ontology with OWLApi
+		// Load the ontology with OWLApi ignoring missing imports
+		
 		OWLOntologyManager manager = OWLManager.createOWLOntologyManager();
+		OWLOntologyLoaderConfiguration ontologyLoaderConfiguration = new OWLOntologyLoaderConfiguration().setMissingImportHandlingStrategy(MissingImportHandlingStrategy.SILENT);
+		OWLOntologyDocumentSource ontologyDocumentSource;
 		OWLOntology o;
 		if ( UrlValidator.getInstance().isValid(ontology) ) {
-			 o = manager.loadOntologyFromOntologyDocument(IRI.create(ontology));
+			 // o = manager.loadOntologyFromOntologyDocument(IRI.create(ontology));
+			 ontologyDocumentSource = new IRIDocumentSource(IRI.create(ontology));
+			 o = manager.loadOntologyFromOntologyDocument(ontologyDocumentSource, ontologyLoaderConfiguration);
 		}
 		else if ( (new File(ontology)).exists() ) {
-			o = manager.loadOntologyFromOntologyDocument(new File(ontology));
+			// o = manager.loadOntologyFromOntologyDocument(new File(ontology));
+			ontologyDocumentSource = new FileDocumentSource(new File(ontology));
+			o = manager.loadOntologyFromOntologyDocument(ontologyDocumentSource, ontologyLoaderConfiguration);
 		}
 		else {
 			throw new IllegalStateException("The ontology file format could not been recognised.");
