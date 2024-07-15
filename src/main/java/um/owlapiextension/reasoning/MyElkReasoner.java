@@ -30,7 +30,7 @@ public class MyElkReasoner implements MyReasoner {
 		ReasonerConfiguration eConfig = ReasonerConfiguration.getConfiguration();
 		eConfig.setParameter(ReasonerConfiguration.NUM_OF_WORKING_THREADS, "2");
 		eConfig.setParameter(ReasonerConfiguration.INCREMENTAL_MODE_ALLOWED, "true");
-		eConfig.setParameter(ReasonerConfiguration.INCREMENTAL_TAXONOMY, "true");
+		//eConfig.setParameter(ReasonerConfiguration.INCREMENTAL_TAXONOMY, "true"); // This option does not appear in modern elk library.
 		
 		/* OWLAPI Reasoner config, no progress monitor */ 
 		OWLReasonerConfiguration rConfig = new ElkReasonerConfiguration(ElkReasonerConfiguration.getDefaultOwlReasonerConfiguration(new NullReasonerProgressMonitor()), eConfig);

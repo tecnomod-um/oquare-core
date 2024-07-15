@@ -1,18 +1,19 @@
 package oquare.owlapi.metrics.basic;
 
 import static org.junit.Assert.assertTrue;
-import oquare.owlapi.Test_LoadDefaultTestOntologies;
-import um.owlapiextension.reasoning.MyReasoner;
-import um.owlapiextension.reasoning.MyReasonerFactory;
-import um.owlapiextension.reasoning.ReasonerException;
-import um.owlapiextension.reasoning.MyReasonerFactory.ReasonerType;
 
 import org.junit.Test;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
 import org.semanticweb.owlapi.reasoner.InferenceType;
-import org.semanticweb.owlapi.util.MultiMap;
+
+import oquare.owlapi.Test_LoadDefaultTestOntologies;
+import um.owlapi.utils.MultiMap;
+import um.owlapiextension.reasoning.MyReasoner;
+import um.owlapiextension.reasoning.MyReasonerFactory;
+import um.owlapiextension.reasoning.MyReasonerFactory.ReasonerType;
+import um.owlapiextension.reasoning.ReasonerException;
 
 public class Test_InferredMultipleParentClassesInSignature {
 

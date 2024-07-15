@@ -1,6 +1,7 @@
 package oquare.documentation;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import oquare.owlapi.Test_LoadDefaultTestOntologies;
 import oquare.owlapi.metrics.basic.AssertedDirectSubClassesOfAClass;
@@ -12,6 +13,7 @@ import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLClassExpression;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
+import org.semanticweb.owlapi.search.EntitySearcher;
 
 public class Test_SuperClassOf_Asserted_OWLClassFilteredVsNoFiltered {
 
@@ -38,7 +40,7 @@ public class Test_SuperClassOf_Asserted_OWLClassFilteredVsNoFiltered {
 		System.out.println();
 
 		// Asserted direct superClasses without filtering
-		Set<OWLClassExpression> assertedDirectSuperClasses_NoFiltering = owlClass.getSuperClasses(owlOntology);
+		Set<OWLClassExpression> assertedDirectSuperClasses_NoFiltering = EntitySearcher.getSuperClasses(owlClass, owlOntology).collect(Collectors.toSet());
 		System.out.println("Asserted direct superClasses of "+owlClass+" (without filtering): "+assertedDirectSuperClasses_NoFiltering.size());
 		for ( OWLClassExpression currentSubClass : assertedDirectSuperClasses_NoFiltering ) {
 			System.out.println("  - "+currentSubClass);

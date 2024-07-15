@@ -1,6 +1,7 @@
 package oquare.documentation;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import oquare.owlapi.Test_LoadDefaultTestOntologies;
 
@@ -11,6 +12,7 @@ import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLClassExpression;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
+import org.semanticweb.owlapi.search.EntitySearcher;
 
 public class Test_SuperClassOf_Asserted {
 
@@ -48,7 +50,8 @@ public class Test_SuperClassOf_Asserted {
 		System.out.println("Running OWL API...");
 		System.out.println();
 		// Asserted direct subClasses
-		Set<OWLClassExpression> assertedDirectSuperClasses = owlClass.getSuperClasses(owlOntology);
+		
+		Set<OWLClassExpression> assertedDirectSuperClasses = EntitySearcher.getSuperClasses(owlClass, owlOntology).collect(Collectors.toSet());
 		System.out.println("Asserted direct superClasses of "+owlClass+": "+assertedDirectSuperClasses.size());
 		for ( OWLClassExpression currentSubClass : assertedDirectSuperClasses ) {
 			System.out.println("  - "+currentSubClass);

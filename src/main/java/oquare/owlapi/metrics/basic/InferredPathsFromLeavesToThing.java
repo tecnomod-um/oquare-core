@@ -1,14 +1,13 @@
 package oquare.owlapi.metrics.basic;
 
 import java.util.Set;
-import java.util.logging.Logger;
 
 import org.neo4j.graphdb.Node;
 import org.neo4j.graphdb.Path;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLOntology;
-import org.semanticweb.owlapi.util.MultiMap;
 
+import um.owlapi.utils.MultiMap;
 import um.owlapi2neo4jgraph.Neo4jGraphedOntolgoyFactory;
 
 public class InferredPathsFromLeavesToThing {

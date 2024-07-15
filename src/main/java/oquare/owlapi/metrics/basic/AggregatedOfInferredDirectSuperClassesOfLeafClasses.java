@@ -3,7 +3,8 @@ package oquare.owlapi.metrics.basic;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.reasoner.OWLReasoner;
-import org.semanticweb.owlapi.util.MultiMap;
+
+import um.owlapi.utils.MultiMap;
 
 public class AggregatedOfInferredDirectSuperClassesOfLeafClasses {
 

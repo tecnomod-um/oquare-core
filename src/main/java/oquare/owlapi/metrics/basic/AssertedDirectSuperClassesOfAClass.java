@@ -2,11 +2,13 @@ package oquare.owlapi.metrics.basic;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.semanticweb.owlapi.model.ClassExpressionType;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLClassExpression;
 import org.semanticweb.owlapi.model.OWLOntology;
+import org.semanticweb.owlapi.search.EntitySearcher;
 
 public class AssertedDirectSuperClassesOfAClass {
 
@@ -14,7 +16,7 @@ public class AssertedDirectSuperClassesOfAClass {
 	
 	public AssertedDirectSuperClassesOfAClass(OWLOntology ontology, OWLClass owlClass) {
 		this.adsuperc = new HashSet<OWLClass>();
-		Set<OWLClassExpression> tmpSet = owlClass.getSuperClasses(ontology);
+		Set<OWLClassExpression> tmpSet = EntitySearcher.getSuperClasses(owlClass, ontology).collect(Collectors.toSet());
 		for ( OWLClassExpression currentExpression : tmpSet ) {
 			if ( currentExpression.getClassExpressionType() == ClassExpressionType.OWL_CLASS ) {
 				this.adsuperc.add(currentExpression.asOWLClass());

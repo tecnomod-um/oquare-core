@@ -1,10 +1,15 @@
 package oquare.owlapi.metrics.basic;
 
+import java.util.stream.Collectors;
+
 import org.semanticweb.owlapi.model.OWLAxiom;
 import org.semanticweb.owlapi.model.OWLDataProperty;
 import org.semanticweb.owlapi.model.OWLObjectProperty;
 import org.semanticweb.owlapi.model.OWLOntology;
-import org.semanticweb.owlapi.util.MultiMap;
+import org.semanticweb.owlapi.search.EntitySearcher;
+
+import um.owlapi.utils.MultiMap;
+
 
 public class UsageOfPropertiesInSignature {
 
@@ -19,12 +24,12 @@ public class UsageOfPropertiesInSignature {
 		
 		// Calculate the usage of object properties
 		for ( OWLObjectProperty op : pis.getOps() ) {
-			opum.putAll(op, op.getReferencingAxioms(ontology));
+			opum.putAll(op, EntitySearcher.getReferencingAxioms(op, ontology).collect(Collectors.toSet()));
 		}
 		
 		// Calculate the usage of object properties
 		for ( OWLDataProperty op : pis.getDps() ) {
-			dpum.putAll(op, op.getReferencingAxioms(ontology));
+			dpum.putAll(op, EntitySearcher.getReferencingAxioms(op, ontology).collect(Collectors.toSet()));
 		}
 		
 	}

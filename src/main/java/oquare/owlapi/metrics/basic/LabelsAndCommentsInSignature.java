@@ -2,12 +2,14 @@ package oquare.owlapi.metrics.basic;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.semanticweb.owlapi.model.OWLAnnotation;
 import org.semanticweb.owlapi.model.OWLAnnotationProperty;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLDataFactory;
 import org.semanticweb.owlapi.model.OWLOntology;
+import org.semanticweb.owlapi.search.EntitySearcher;
 import org.semanticweb.owlapi.vocab.OWLRDFVocabulary;
 
 public class LabelsAndCommentsInSignature {
@@ -32,8 +34,8 @@ public class LabelsAndCommentsInSignature {
 		commentType = df.getOWLAnnotationProperty(OWLRDFVocabulary.RDFS_COMMENT.getIRI());
 
 		for (OWLClass oc : clsInSignature.getOcs()) {
-			ls.addAll(oc.getAnnotations(ontology, labelType));
-			cs.addAll(oc.getAnnotations(ontology, commentType));
+			ls.addAll(EntitySearcher.getAnnotations(oc.getIRI(), ontology, labelType).collect(Collectors.toSet()));
+			cs.addAll(EntitySearcher.getAnnotations(oc.getIRI(), ontology, commentType).collect(Collectors.toSet()));
 		}
 
 	}

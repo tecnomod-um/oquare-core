@@ -1,14 +1,15 @@
 package oquare.owlapi.metrics.basic;
 
 import static org.junit.Assert.assertTrue;
-import oquare.owlapi.Test_LoadDefaultTestOntologies;
 
 import org.junit.Test;
 import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLClassExpression;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
-import org.semanticweb.owlapi.util.MultiMap;
+
+import oquare.owlapi.Test_LoadDefaultTestOntologies;
+import um.owlapi.utils.MultiMap;
 
 public class Test_AssertedMultipleParentClassesInSignature {
 

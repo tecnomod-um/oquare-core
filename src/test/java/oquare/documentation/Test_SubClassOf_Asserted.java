@@ -1,6 +1,7 @@
 package oquare.documentation;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import oquare.owlapi.Test_LoadDefaultTestOntologies;
 
@@ -11,6 +12,7 @@ import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLClassExpression;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
+import org.semanticweb.owlapi.search.EntitySearcher;
 
 public class Test_SubClassOf_Asserted {
 
@@ -35,7 +37,8 @@ public class Test_SubClassOf_Asserted {
 		System.out.println("Running OWL API...");
 		System.out.println();
 		System.out.println("Asserted subClassOf "+pizzaOntologyClassFood);
-		Set<OWLClassExpression> subClasses = pizzaOntologyClassFood.getSubClasses(ontology);
+		
+		Set<OWLClassExpression> subClasses = EntitySearcher.getSubClasses(pizzaOntologyClassFood, ontology).collect(Collectors.toSet());
 		for ( OWLClassExpression currentSubClass : subClasses ) {
 			System.out.println("  - "+currentSubClass);
 		}
@@ -47,7 +50,7 @@ public class Test_SubClassOf_Asserted {
 		System.out.println("Running OWL API...");
 		System.out.println();
 		System.out.println("Asserted subClassOf "+pizzaOntologyClassPizza);
-		Set<OWLClassExpression> subClasses = pizzaOntologyClassPizza.getSubClasses(ontology);
+		Set<OWLClassExpression> subClasses = EntitySearcher.getSubClasses(pizzaOntologyClassPizza, ontology).collect(Collectors.toSet());
 		for ( OWLClassExpression currentSubClass : subClasses ) {
 			System.out.println("  - "+currentSubClass);
 		}

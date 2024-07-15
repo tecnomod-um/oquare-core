@@ -4,12 +4,15 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>es.um.dis.tecnomod</groupId>
 	<artifactId>oquare-core</artifactId>
-	<version>0.0.5-SNAPSHOT</version>
+	<version>0.0.5</version>
 	<packaging>jar</packaging>
 
 	<properties>
 		<maven.compiler.release>17</maven.compiler.release>
 		<main.class>oquare.OquareCommand</main.class>
+		<owlapi.version>5.1.10</owlapi.version>
+		<elk.version>0.5.0</elk.version>
+		<hermit.version>1.4.5.519</hermit.version>
 	</properties>
 
 	<repositories>
@@ -23,7 +26,8 @@
 		</repository>
 		<repository>
 			<id>DaiLabor</id>
-			<url>https://repositories.dai-labor.de/extern/content/repositories/dai-open/</url>
+			<url>
+				https://repositories.dai-labor.de/extern/content/repositories/dai-open/</url>
 		</repository>
 		<repository>
 			<id>AKSQ</id>
@@ -55,7 +59,8 @@
 				</configuration>
 				<executions>
 					<execution>
-						<id>make-assembly</id> <!-- this is used for inheritance merges -->
+						<id>make-assembly</id> <!-- this is used for inheritance
+						merges -->
 						<phase>package</phase> <!-- bind to the packaging phase -->
 						<goals>
 							<goal>single</goal>
@@ -67,7 +72,13 @@
 	</build>
 
 	<dependencies>
-		
+		<dependency>
+			<groupId>net.sf.trove4j</groupId>
+			<artifactId>trove4j</artifactId>
+			<version>3.0.3</version>
+		</dependency>
+
+
 		<dependency>
 			<groupId>com.sun.xml.bind</groupId>
 			<artifactId>jaxb-core</artifactId>
@@ -85,8 +96,8 @@
 		</dependency>
 
 
-
-		<!-- https://mvnrepository.com/artifact/com.github.ansell.aterms/aterm-java -->
+		<!--
+		https://mvnrepository.com/artifact/com.github.ansell.aterms/aterm-java -->
 		<dependency>
 			<groupId>com.github.ansell.aterms</groupId>
 			<artifactId>aterm-java</artifactId>
@@ -105,7 +116,8 @@
 			<artifactId>commons-io</artifactId>
 			<version>2.1</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/commons-validator/commons-validator -->
+		<!--
+		https://mvnrepository.com/artifact/commons-validator/commons-validator -->
 		<dependency>
 			<groupId>commons-validator</groupId>
 			<artifactId>commons-validator</artifactId>
@@ -118,7 +130,6 @@
 			<artifactId>icu4j</artifactId>
 			<version>3.4.4</version>
 		</dependency>
-
 
 
 		<!-- https://mvnrepository.com/artifact/org.jgrapht/jgrapht-jdk1.5 -->
@@ -181,14 +192,16 @@
 			<version>2.7.1</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/com.googlecode.concurrentlinkedhashmap/concurrentlinkedhashmap-lru -->
+		<!--
+		https://mvnrepository.com/artifact/com.googlecode.concurrentlinkedhashmap/concurrentlinkedhashmap-lru -->
 		<dependency>
 			<groupId>com.googlecode.concurrentlinkedhashmap</groupId>
 			<artifactId>concurrentlinkedhashmap-lru</artifactId>
 			<version>1.3.1</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.apache.geronimo.specs/geronimo-jta_1.1_spec -->
+		<!--
+		https://mvnrepository.com/artifact/org.apache.geronimo.specs/geronimo-jta_1.1_spec -->
 		<dependency>
 			<groupId>org.apache.geronimo.specs</groupId>
 			<artifactId>geronimo-jta_1.1_spec</artifactId>
@@ -217,7 +230,8 @@
 			<scope>provided</scope>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.neo4j/neo4j-cypher-compiler-2.1 -->
+		<!--
+		https://mvnrepository.com/artifact/org.neo4j/neo4j-cypher-compiler-2.1 -->
 		<dependency>
 			<groupId>org.neo4j</groupId>
 			<artifactId>neo4j-cypher-compiler-2.1</artifactId>
@@ -321,26 +335,28 @@
 		</dependency>
 
 
-		<!-- https://mvnrepository.com/artifact/net.sourceforge.owlapi/owlapi-distribution -->
+		<!--
+		https://mvnrepository.com/artifact/net.sourceforge.owlapi/owlapi-distribution -->
 		<dependency>
 			<groupId>net.sourceforge.owlapi</groupId>
 			<artifactId>owlapi-distribution</artifactId>
-			<version>3.4.5</version>
+			<version>${owlapi.version}</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.semanticweb.elk/elk-owlapi -->
 		<dependency>
-			<groupId>org.semanticweb.elk</groupId>
-			<artifactId>elk-owlapi</artifactId>
-			<version>0.4.2</version>
+			<groupId>au.csiro</groupId>
+			<artifactId>elk-owlapi5</artifactId>
+			<version>${elk.version}</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/com.hermit-reasoner/org.semanticweb.hermit -->
+		<!--
+		https://mvnrepository.com/artifact/net.sourceforge.owlapi/org.semanticweb.hermit -->
 		<dependency>
-			<groupId>com.hermit-reasoner</groupId>
+			<groupId>net.sourceforge.owlapi</groupId>
 			<artifactId>org.semanticweb.hermit</artifactId>
-			<version>1.3.8.4</version>
+			<version>${hermit.version}</version>
 		</dependency>
+
 
 		<!-- https://mvnrepository.com/artifact/commons-codec/commons-codec -->
 		<dependency>
@@ -349,7 +365,8 @@
 			<version>1.15</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
+		<!--
+		https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-collections4</artifactId>

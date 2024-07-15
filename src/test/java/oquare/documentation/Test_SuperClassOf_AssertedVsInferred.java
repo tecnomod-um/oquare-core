@@ -1,6 +1,7 @@
 package oquare.documentation;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import oquare.owlapi.Test_LoadDefaultTestOntologies;
 import um.owlapiextension.reasoning.MyReasonerFactory;
@@ -17,6 +18,7 @@ import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
 import org.semanticweb.owlapi.reasoner.InferenceType;
 import org.semanticweb.owlapi.reasoner.OWLReasoner;
+import org.semanticweb.owlapi.search.EntitySearcher;
 
 public class Test_SuperClassOf_AssertedVsInferred {
 
@@ -97,7 +99,7 @@ public class Test_SuperClassOf_AssertedVsInferred {
 		System.out.println("Running OWL API...");
 		System.out.println();
 		// Asserted direct superClasses
-		Set<OWLClassExpression> assertedDirectSuperClasses = owlClass.getSuperClasses(owlOntology);
+		Set<OWLClassExpression> assertedDirectSuperClasses = EntitySearcher.getSuperClasses(owlClass, owlOntology).collect(Collectors.toSet());
 		System.out.println("Asserted direct subClassOf "+owlClass+": "+assertedDirectSuperClasses.size());
 		for ( OWLClassExpression currentSuperClass : assertedDirectSuperClasses ) {
 			System.out.println("  - "+currentSuperClass);
@@ -116,7 +118,7 @@ public class Test_SuperClassOf_AssertedVsInferred {
 		// Inferred direct superClasses
 		System.out.println("Running OWL API and Hermit reasoner...");
 		System.out.println();
-		Set<OWLClass> inferredDirectSuperClasses = owlReasoner.getSuperClasses(owlClass, true).getFlattened();
+		Set<OWLClass> inferredDirectSuperClasses = owlReasoner.getSuperClasses(owlClass, true).entities().collect(Collectors.toSet());
 		System.out.println("Inferred direct subClassOf "+owlClass+": "+inferredDirectSuperClasses.size());
 		for ( OWLClassExpression currentSubClass : inferredDirectSuperClasses ) {
 			System.out.println("  - "+currentSubClass);

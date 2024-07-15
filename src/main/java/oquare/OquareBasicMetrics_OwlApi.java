@@ -25,7 +25,6 @@ import org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration;
 import org.semanticweb.owlapi.model.OWLOntologyManager;
 import org.semanticweb.owlapi.model.OWLProperty;
 import org.semanticweb.owlapi.reasoner.InferenceType;
-import org.semanticweb.owlapi.util.MultiMap;
 
 import oquare.owlapi.metrics.basic.AggregatedOfAssertedDirectSuperClasses;
 import oquare.owlapi.metrics.basic.AggregatedOfInferredDirectSubClasses;
@@ -47,6 +46,7 @@ import oquare.owlapi.metrics.basic.LabelsAndCommentsInSignature;
 import oquare.owlapi.metrics.basic.PropertiesInSignature;
 import oquare.owlapi.metrics.basic.UsageOfPropertiesInSignature;
 import oquare.owlapi.metrics.performance.PerformanceMetrics;
+import um.owlapi.utils.MultiMap;
 import um.owlapi2neo4jgraph.Neo4jGraphedOntology;
 import um.owlapi2neo4jgraph.relationships.expanders.OwlClassExpander_InferredSubclasses;
 import um.owlapiextension.reasoning.MyReasoner;
