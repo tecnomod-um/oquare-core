@@ -21,7 +21,7 @@ import org.semanticweb.owlapi.model.OWLIndividual;
 import org.semanticweb.owlapi.model.OWLObjectProperty;
 import org.semanticweb.owlapi.model.OWLOntology;
 import org.semanticweb.owlapi.model.OWLOntologyCreationException;
-import org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration;
+import org.semanticweb.owlapi.model.OWLOntologyIRIMapper;
 import org.semanticweb.owlapi.model.OWLOntologyManager;
 import org.semanticweb.owlapi.model.OWLProperty;
 import org.semanticweb.owlapi.reasoner.InferenceType;
@@ -47,6 +47,7 @@ import oquare.owlapi.metrics.basic.PropertiesInSignature;
 import oquare.owlapi.metrics.basic.UsageOfPropertiesInSignature;
 import oquare.owlapi.metrics.performance.PerformanceMetrics;
 import um.owlapi.utils.MultiMap;
+import um.owlapi.utils.OWLUtils;
 import um.owlapi2neo4jgraph.Neo4jGraphedOntology;
 import um.owlapi2neo4jgraph.relationships.expanders.OwlClassExpander_InferredSubclasses;
 import um.owlapiextension.reasoning.MyReasoner;
@@ -89,20 +90,24 @@ public class OquareBasicMetrics_OwlApi implements OquareBasicMetrics {
 		this.performance = new PerformanceMetrics();
 
 		// Load the ontology with OWLApi ignoring missing imports
-		
 		OWLOntologyManager manager = OWLManager.createOWLOntologyManager();
-		OWLOntologyLoaderConfiguration ontologyLoaderConfiguration = new OWLOntologyLoaderConfiguration().setMissingImportHandlingStrategy(MissingImportHandlingStrategy.SILENT);
+		//OWLOntologyLoaderConfiguration ontologyLoaderConfiguration = new OWLOntologyLoaderConfiguration().setMissingImportHandlingStrategy(MissingImportHandlingStrategy.SILENT);
+		OWLOntologyIRIMapper iriMapper = OWLUtils.getIRIMapper(ontology);
+		if (iriMapper != null) {
+			manager.getIRIMappers().add(iriMapper);
+		}
+		manager.getOntologyConfigurator().setMissingImportHandlingStrategy(MissingImportHandlingStrategy.SILENT);
 		OWLOntologyDocumentSource ontologyDocumentSource;
 		OWLOntology o;
 		if ( UrlValidator.getInstance().isValid(ontology) ) {
 			 // o = manager.loadOntologyFromOntologyDocument(IRI.create(ontology));
 			 ontologyDocumentSource = new IRIDocumentSource(IRI.create(ontology));
-			 o = manager.loadOntologyFromOntologyDocument(ontologyDocumentSource, ontologyLoaderConfiguration);
+			 o = manager.loadOntologyFromOntologyDocument(ontologyDocumentSource);
 		}
 		else if ( (new File(ontology)).exists() ) {
 			// o = manager.loadOntologyFromOntologyDocument(new File(ontology));
 			ontologyDocumentSource = new FileDocumentSource(new File(ontology));
-			o = manager.loadOntologyFromOntologyDocument(ontologyDocumentSource, ontologyLoaderConfiguration);
+			o = manager.loadOntologyFromOntologyDocument(ontologyDocumentSource);
 		}
 		else {
 			throw new IllegalStateException("The ontology file format could not been recognised.");
