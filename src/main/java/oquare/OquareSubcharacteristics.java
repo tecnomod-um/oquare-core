@@ -58,8 +58,8 @@ public class OquareSubcharacteristics {
 				new Interval(EndpointStates.OPEN, 6, 8, EndpointStates.CLOSED),
 				new Interval(EndpointStates.OPEN, 4, 6, EndpointStates.CLOSED),
 				new Interval(EndpointStates.OPEN, 2, 4, EndpointStates.CLOSED),
-				// new Interval(2, EndpointStates.CLOSED));
-				new Interval(2, EndpointStates.OPEN));
+				new Interval(2, EndpointStates.CLOSED));
+				// new Interval(2, EndpointStates.OPEN));
 
 		this.scale02 = new Scale(new Interval(EndpointStates.OPEN, 15),
 				new Interval(EndpointStates.OPEN, 11, 15, EndpointStates.CLOSED),
