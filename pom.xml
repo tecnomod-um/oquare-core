@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>es.um.dis.tecnomod</groupId>
 	<artifactId>oquare-core</artifactId>
-	<version>0.0.8</version>
+	<version>0.0.9</version>
 	<packaging>jar</packaging>
 
 	<properties>
@@ -15,25 +15,25 @@
 		<hermit.version>1.4.5.519</hermit.version>
 	</properties>
 
-	<repositories>
-		<repository>
-			<id>BBOP</id>
-			<url>https://code.berkeleybop.org/maven/repository/</url>
-		</repository>
-		<repository>
-			<id>MavenCentral</id>
-			<url>https://repo1.maven.org/maven2/</url>
-		</repository>
-		<repository>
-			<id>DaiLabor</id>
-			<url>
-				https://repositories.dai-labor.de/extern/content/repositories/dai-open/</url>
-		</repository>
-		<repository>
-			<id>AKSQ</id>
-			<url>https://maven.aksw.org/repository/internal/</url>
-		</repository>
-	</repositories>
+<!--	<repositories>-->
+<!--		<repository>-->
+<!--			<id>BBOP</id>-->
+<!--			<url>https://code.berkeleybop.org/maven/repository/</url>-->
+<!--		</repository>-->
+<!--		<repository>-->
+<!--			<id>MavenCentral</id>-->
+<!--			<url>https://repo1.maven.org/maven2/</url>-->
+<!--		</repository>-->
+<!--		<repository>-->
+<!--			<id>DaiLabor</id>-->
+<!--			<url>-->
+<!--				https://repositories.dai-labor.de/extern/content/repositories/dai-open/</url>-->
+<!--		</repository>-->
+<!--		<repository>-->
+<!--			<id>AKSQ</id>-->
+<!--			<url>https://maven.aksw.org/repository/internal/</url>-->
+<!--		</repository>-->
+<!--	</repositories>-->
 
 	<build>
 		<plugins>
